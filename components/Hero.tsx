@@ -1,6 +1,8 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { BASE } from './base'
+import Engraving from './Engraving'
+import { HALO, ICONS } from './engravings'
 
 const V = `${BASE}/media/v1`, FRAMES = 121
 const FILM = 0.967 // הסרטון מוגדל בכ-3% לעומת התמונות החדות. זה מיישר ביניהם
@@ -14,6 +16,14 @@ const PARTS = [
   { x: 0.59, name: 'המנגנון', text: 'שווייצרי, מותאם ביפו.' },
   { x: 0.742, name: 'המארז', text: 'זהב 18 קראט, 40 מ"מ.' },
   { x: 0.896, name: 'הגב', text: 'המספר שלכם, חרוט.' },
+]
+
+// ארבע סיבות לסמוך. כולן מהתוכן המאושר, ומפורטות באזור האחריות
+const TRUST: [keyof typeof ICONS, string, string][] = [
+  ['warranty', '5 שנות', 'אחריות'],
+  ['meeting', '21 ימי', 'בדיקות דיוק'],
+  ['certificate', 'תעודת', 'אותנטיות'],
+  ['engraving', 'החזר מלא', 'עד החריטה'],
 ]
 
 // התחנות לאורך הגלילה, 0 עד 1
@@ -35,7 +45,7 @@ function cameraFor(W: number, H: number): View[] {
   const fill = Math.max(W, (H * 16) / 9) / W
   if (W / H < 0.85) {
     // טלפון: מתקרבים לשעון הפתוח, והמצלמה עוברת מחלק לחלק
-    const rest = H < 640 ? { w: 1.2, fx: 0.49, x: 0.5, y: 0.25 } : { w: 1.5, fx: 0.49, x: 0.5, y: 0.27 }, near = (H * 0.66 * 16) / 9 / W, step = (T.partsOut - T.partsIn) / PARTS.length
+    const rest = H < 640 ? { w: 1.2, fx: 0.49, x: 0.5, y: 0.25 } : { w: 1.35, fx: 0.505, x: 0.5, y: 0.285 }, near = (H * 0.66 * 16) / 9 / W, step = (T.partsOut - T.partsIn) / PARTS.length
     return [
       { p: 0, ...rest }, { p: T.film, ...rest },
       { p: T.opened, w: 1.02, fx: 0.5, x: 0.5, y: 0.45 },
@@ -43,7 +53,7 @@ function cameraFor(W: number, H: number): View[] {
       { p: T.close + 0.02, w: 1.02, fx: 0.5, x: 0.5, y: 0.45 }, { p: T.closed, ...rest }, { p: 1, ...rest },
     ]
   }
-  const rest = { w: fill, fx: 0.5, x: 0.35, y: 0.5 }, open = { w: clamp((((H * 0.55 - 172) / 0.36) * 16) / 9 / W, 0.6, 1), fx: 0.5, x: 0.5, y: 0.45 }
+  const rest = W / H < 1.5 ? { w: 1.1, fx: 0.5, x: 0.3, y: 0.5 } : { w: fill, fx: 0.5, x: 0.35, y: 0.5 }, open = { w: clamp((((H * 0.55 - 172) / 0.36) * 16) / 9 / W, 0.6, 1), fx: 0.5, x: 0.5, y: 0.45 }
   return [{ p: 0, ...rest }, { p: T.film, ...rest }, { p: T.opened, ...open }, { p: T.close, ...open }, { p: T.closed, ...rest }, { p: 1, ...rest }]
 }
 
@@ -116,12 +126,13 @@ export default function Hero() {
       }
     }
 
-    const intro = el.querySelector<HTMLElement>('.hero-intro')!, parts = el.querySelector<HTMLElement>('.hero-parts')!, backBox = el.querySelector<HTMLElement>('.hero-back')!
+    const intro = el.querySelector<HTMLElement>('.hero-intro')!, trust = el.querySelector<HTMLElement>('.hero-trust')!, halo = el.querySelector<HTMLElement>('.halo')!, parts = el.querySelector<HTMLElement>('.hero-parts')!, backBox = el.querySelector<HTMLElement>('.hero-back')!
     const items = [...el.querySelectorAll<HTMLElement>('.part')], cuts = [...el.querySelectorAll<HTMLElement>('.cuts i')], skip = el.querySelector<HTMLElement>('.skip-film')!
     const show = (n: HTMLElement, a: number, y = 0, on = 'visible') => { n.style.opacity = a.toFixed(3); n.style.transform = y ? `translateY(${y.toFixed(1)}px)` : ''; n.style.visibility = a < 0.02 ? 'hidden' : on }
     const layout = (p: number) => {
       const phone = W / H < 0.85, v = viewAt(cam, p)
       const a = 1 - span(p, T.leave, T.film + 0.04); show(intro, a, -40 * (1 - a))
+      const h = 1 - span(p, 0.015, T.film); show(trust, h, -20 * (1 - h)); show(halo, h) // נעלמים לפני שהשעון מתחיל לזוז
       show(parts, Math.min(span(p, T.opened - 0.03, T.partsIn), 1 - span(p, T.partsOut, T.close)))
       const q = span(p, T.partsIn, T.partsOut) * PARTS.length
       items.forEach((n, i) => {
@@ -162,12 +173,14 @@ export default function Hero() {
       <div className="stage">
         <picture className="still still-1"><source media="(max-width: 767px)" srcSet={`${V}/master-1200.webp`} /><img src={`${V}/master-2200.webp`} alt="BAREKET: שעון זהב עם טבעת יהלומים, לוח ירוק ואזמרגדים" width="2200" height="1238" fetchPriority="high" /></picture>
         <canvas ref={canvas} aria-hidden="true" />
+        <div className="halo" style={{ '--watch': `url(${V}/halo-mask.webp)` } as CSSProperties}><Engraving art={HALO} box="0 0 1600 900" /></div>
         <div className="hero-intro">
           <img className="bareket" src={`${BASE}/brand/bareket-on-dark.svg`} alt="BAREKET" width="292" height="41" />
           <h1>רגע <br className="wide" />אחד.<small>18 שעונים.</small></h1>
           <p>ברקת. זהב 18 קראט, טבעת יהלומים ולוח ירוק כמו האבן שעל שמה הוא נקרא. גימור ידני והרכבה סופית ביפו.</p>
           <div className="actions"><a href="#reserve" className="btn">לבחירת מספר</a><a href="#watch" className="text-link">לראות את השעון מקרוב</a></div>
         </div>
+        <ul className="hero-trust" aria-label="למה לסמוך עלינו">{TRUST.map(([id, a, b]) => <li key={id}><Engraving art={ICONS[id]} /><span>{a} <br />{b}</span></li>)}</ul>
         <div className="hero-parts" id="watch">
           <picture className="still"><img src={`${V}/open-1200.webp`} alt="השעון פתוח לשבעת חלקיו" width="1200" height="675" loading="lazy" /></picture>
           <h2>40 מ"מ של זהב, יהלומים ואזמרגד.</h2>

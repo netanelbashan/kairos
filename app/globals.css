@@ -5,7 +5,7 @@
   --emerald: #17785a; --emerald-lit: #2a9d74; --on-emerald: #f5f2eb;
   --display: var(--font-bona), serif; --body: var(--font-assistant), sans-serif;
   --t-giant: clamp(4.75rem, 11.7vw, 10.5rem); --t-title: clamp(2.6rem, 5vw, 4.5rem); --t-sub: clamp(1.6rem, 2.3vw, 2rem); --t-text: clamp(1.0625rem, 1.3vw, 1.1875rem); --t-tiny: .9375rem;
-  --edge: clamp(20px, 5vw, 72px); --header: 76px;
+  --edge: clamp(20px, 5vw, 72px); --strip: 64px; --header: 76px;
   --hand: 160ms ease-out; --box: 900ms cubic-bezier(.16, 1, .3, 1);
 }
 @media (prefers-reduced-motion: reduce) { :root { --hand: 0ms; --box: 0ms } }
@@ -41,9 +41,13 @@ h2 { font-size: var(--t-title); line-height: 1.04 }
 .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0b0c0c }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 }
 .is-live .stage canvas { opacity: 1 }
-.still-1 img { position: absolute; top: 0; left: -15%; width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(90deg, #000 85%, transparent) }
+.still-1 img { position: absolute; top: 0; left: -15%; width: 100%; height: 100svh; object-fit: cover; mask-image: linear-gradient(90deg, #000 85%, transparent) }
 .hero-parts .still, .hero-back .still { display: none }
 .hero-intro { position: absolute; inset-inline-start: var(--edge); bottom: clamp(48px, 9svh, 96px); width: min(31vw, 470px) }
+/* ההילה החרוטה. יושבת בדיוק על תמונת השעון, והמסכה משאירה אותה מאחוריו */
+.halo { position: absolute; left: 35%; top: 50svh; width: max(100vw, 177.78svh); aspect-ratio: 16 / 9; translate: -50% -50%; color: var(--ivory); pointer-events: none; mask: var(--watch) center / 100% 100%, radial-gradient(circle at 43.8% 52.2%, #000 35%, transparent 51%), linear-gradient(#000 38%, transparent 62%); mask-composite: intersect }
+.halo svg { width: 100%; height: 100%; display: block; transform-origin: 43.8% 52.2%; animation: turn 1800ms 200ms cubic-bezier(.16, 1, .3, 1) both } .opening .halo svg { animation-delay: 1600ms } @keyframes turn { from { opacity: 0; transform: rotate(-20deg) } } .halo path { vector-effect: non-scaling-stroke } .halo-rays { stroke-width: .6; opacity: .42 } .halo-ring { stroke-width: .6; opacity: .5 } .halo-stones { stroke-width: .8; opacity: .62 } .halo-cut { stroke-width: .5; opacity: .5 } .halo-text { opacity: .8 }
+.hero-trust { position: absolute; inset-inline-end: var(--edge); top: calc(100svh - 24px); margin-top: calc(var(--strip) * -1); height: var(--strip); display: flex; align-items: center; gap: clamp(20px, 2.8vw, 48px) } .hero-trust li { display: flex; align-items: center; gap: 12px; font: 400 clamp(1.0625rem, 1.35vw, 1.3rem)/1.2 var(--display); white-space: nowrap } .hero-trust svg { width: clamp(48px, 4.4vw, 64px); flex: none } .hero-trust [stroke-width=".42"] { stroke-width: .6 } .hero-trust [stroke-width=".9"] { stroke-width: 1.3 }
 .bareket { width: clamp(150px, 15vw, 232px); height: auto; margin-bottom: clamp(10px, 2svh, 22px) }
 h1 { font-size: min(var(--t-giant), 21svh); line-height: .86; letter-spacing: -.025em }
 h1 small { display: block; font-size: max(.27em, 1.75rem); line-height: 1.2; letter-spacing: 0; margin-top: .5em }
@@ -122,11 +126,16 @@ dialog { margin: auto; width: min(640px, calc(100vw - 32px)); max-height: 84svh;
   :root { --header: 64px }
   .links { display: none } .menu-toggle { display: inline-flex; margin-inline-end: -8px } .site-header { gap: 8px } .site-header .logo img { width: 132px }
 }
+/* טאבלט לרוחב: השעון קטן יותר, כדי לא להיכנס לטקסט */
+@media (min-aspect-ratio: 85/100) and (max-aspect-ratio: 3/2) { .still-1 img { top: calc(50svh - 30.94vw); left: -25%; width: 110%; height: auto; max-width: none; mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent) } .halo { left: 30%; width: 110vw } }
+/* טלפון לרוחב: נשארים השם, הכותרת והכפתורים */
+@media (min-aspect-ratio: 85/100) and (max-height: 520px) { .hero-trust, .hero-intro p { display: none } .hero-intro .actions { margin-top: 18px } .hero-intro { bottom: 52px } h1 { font-size: 3.6rem } .wide { display: none } }
 /* טלפון ומסך לאורך */
 @media (max-aspect-ratio: 85/100) {
   .hero { height: 620svh }
-  .still-1 img { top: calc(27% - 42vw); left: -23.5%; width: 150%; height: auto; max-width: none }
-  .hero-intro, .hero-back { inset-inline: var(--edge); width: auto } .hero-intro { bottom: clamp(46px, 7svh, 64px) } .wide { display: none }
+  .still-1 img { top: calc(28.5svh - 37.97vw); left: -18.2%; width: 135%; height: auto; max-width: none; mask-image: linear-gradient(transparent, #000 14%, #000 76%, transparent) } .halo { left: 49.3%; top: 28.5svh; width: 135vw }
+  :root { --strip: 40px } .hero-trust { inset-inline: var(--edge); top: calc(100svh - 48px); display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 } .hero-trust li { flex-direction: column; align-items: flex-start; gap: 6px; font-size: clamp(.9375rem, 2.4vw, 1.25rem) } .hero-trust svg { display: none }
+  .hero-intro, .hero-back { inset-inline: var(--edge); width: auto } .hero-intro { bottom: calc(var(--strip) + 48px + clamp(14px, 2.4svh, 28px)) } .wide { display: none }
   h1 { font-size: clamp(3.6rem, min(21vw, 12svh), 9rem); line-height: .95 } h1 small { margin-top: .25em }
   .hero-parts h2 { left: auto; inset-inline: var(--edge); width: auto; font-size: clamp(2.1rem, 6.4vw, 3.4rem) }
   .actions { flex-direction: column; align-items: stretch; gap: 2px; text-align: center }
@@ -134,9 +143,12 @@ dialog { margin: auto; width: min(640px, calc(100vw - 32px)); max-height: 84svh;
   .hero-back { top: auto; bottom: 13svh; translate: none }
   .cuts { inset-inline: var(--edge); justify-content: space-between; gap: 0; bottom: 18px } .skip-film { bottom: 38px; inset-inline: 0; text-align: center }
 }
+@media (max-aspect-ratio: 85/100) and (min-height: 780px) { :root { --strip: 84px } .hero-trust svg { display: block; width: clamp(38px, 8vw, 64px); margin-inline-start: -4px } }
+@media (min-width: 700px) and (max-aspect-ratio: 85/100) and (min-height: 780px) { :root { --strip: 124px } }
+@media (max-aspect-ratio: 85/100) and (max-height: 720px) { .actions .text-link { display: none } }
 @media (max-aspect-ratio: 85/100) and (max-height: 640px) {
-  .still-1 img { top: calc(25% - 33.75vw); left: -8.8%; width: 120% }
-  h1 { font-size: 3.4rem } h1 small { font-size: 1.5rem } .bareket { width: 128px; margin-bottom: 6px } .hero-intro p { margin: 4px 0 12px; line-height: 1.45 } .actions .text-link { display: none }
+  .still-1 img { top: calc(25svh - 33.75vw); left: -8.8%; width: 120% } .halo { left: 51.2%; top: 25svh; width: 120vw }
+  h1 { font-size: 3.4rem } h1 small { font-size: 1.5rem } .bareket { width: 128px; margin-bottom: 6px } .hero-intro p { margin: 4px 0 12px; line-height: 1.45 } 
   .hero-parts h2 { font-size: 1.75rem } .part { bottom: 15svh } .part b { font-size: 2rem }
 }
 @media (max-width: 359px) { .site-header .logo img { width: 112px } .btn-small { padding-inline: 14px } }
@@ -144,7 +156,8 @@ dialog { margin: auto; width: min(640px, calc(100vw - 32px)); max-height: 84svh;
 @media (prefers-reduced-motion: reduce) {
   .hero, .stage { height: auto } .stage { position: relative } .stage canvas, .cuts, .engraved, .skip-film { display: none }
   .hero-intro { position: relative; inset: auto; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 0 var(--edge) 64px }
-  .still-1 img { height: 100svh }
+  .halo svg { animation: none }
   .hero-parts, .hero-back { position: static; opacity: 1; visibility: visible; translate: none; width: auto; padding: 64px var(--edge) } .hero-parts h2 { position: static; margin: 32px 0; width: auto; text-align: start } .hero-parts .still, .hero-back .still { display: block }
   .hero-parts ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 20px } .part { position: static; opacity: 1; width: auto; translate: none }
 }
+@media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 85/100) { .hero-intro { padding-bottom: calc(var(--strip) + 68px) } .hero-intro .actions { width: 100% } }
