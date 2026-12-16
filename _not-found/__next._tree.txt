@@ -1,4 +1,4 @@
-:HL["/kairos/_next/static/chunks/2tnzulz4pnb5o.css","style"]
+:HL["/kairos/_next/static/chunks/08_tenw46g5_9.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"KYd5HI-HArZBAqrEjbFGf","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"gM-pYuz9INHil0Mauhcye","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
