@@ -1,6 +1,12 @@
+import Atelier from '@/components/Atelier'
+import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
+import Moment from '@/components/Moment'
 import Opening from '@/components/Opening'
+import Reserve from '@/components/Reserve'
+import Reveals from '@/components/Reveals'
+import Trust from '@/components/Trust'
 
 export default function Page() {
   return (
@@ -10,14 +16,15 @@ export default function Page() {
       <Header />
       <main>
         <Hero />
-        {/* שאר האזורים ייבנו אחרי אישור ההירו */}
-        <section className="soon" id="moment">
-          <span id="reserve" /><span id="atelier" /><span id="collections" />
-          <h2>כאן ימשיך הדף.</h2>
-          <p>הרגע, האטלייה, האנשים, הביטחון, השריון והקולקציות ייבנו אחרי אישור הפתיחה.</p>
-        </section>
+        <Moment />
+        <Atelier />
+        {/* האנשים: מחכה לשתי תמונות */}
+        <Trust />
+        <Reserve />
+        {/* הקולקציות: מחכה לשלוש תמונות */}
       </main>
-      <footer className="demo-line">KAIROS הוא מותג בדיוני. האתר הוא הדגמה, והשעונים, האנשים והמחירים בו אינם אמיתיים.</footer>
+      <Footer />
+      <Reveals />
     </>
   )
 }

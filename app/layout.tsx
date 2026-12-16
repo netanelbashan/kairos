@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#0D0D0C' }
 
 // מסך הפתיחה מוצג פעם אחת בביקור, ונסגר לבד גם אם משהו נתקע
-const boot = `try{if(!sessionStorage.kairos&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('opening');sessionStorage.kairos=1;setTimeout(function(){document.documentElement.classList.remove('opening')},1900)}}catch(e){}`
+const boot = `document.documentElement.classList.add('js');try{if(!sessionStorage.kairos&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('opening');sessionStorage.kairos=1;setTimeout(function(){document.documentElement.classList.remove('opening')},1900)}}catch(e){}`
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

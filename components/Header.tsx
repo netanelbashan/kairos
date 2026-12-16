@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { BASE } from './base'
 
-const LINKS = [['#watch', 'השעון'], ['#atelier', 'האטלייה'], ['#collections', 'הקולקציות']] as const
+const LINKS = [['#watch', 'השעון'], ['#atelier', 'האטלייה'], ['#trust', 'האחריות']] as const
 
 export default function Header() {
   const [open, setOpen] = useState(false)

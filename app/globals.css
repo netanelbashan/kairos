@@ -11,7 +11,7 @@
 @media (prefers-reduced-motion: reduce) { :root { --hand: 0ms; --box: 0ms } }
 
 * { font-variant-numeric: lining-nums !important }
-html { background: var(--onyx); scroll-behavior: smooth; scroll-padding-top: var(--header) }
+html { background: var(--onyx); -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; scroll-padding-top: var(--header) }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
 body { background: var(--onyx); color: var(--ivory); font: 400 var(--t-text)/1.6 var(--body); -webkit-font-smoothing: antialiased }
 h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.01em; text-wrap: balance }
@@ -57,8 +57,60 @@ h1 small { display: block; font-size: max(.27em, 1.75rem); line-height: 1.2; let
 .skip-film { position: absolute; inset-inline-end: var(--edge); bottom: 14px; opacity: 0; visibility: hidden; font-size: var(--t-tiny) } .skip-film:focus { opacity: 1 !important; visibility: visible !important }
 .cuts { position: absolute; inset-inline-start: var(--edge); bottom: 22px; display: flex; align-items: flex-end; gap: 9px; height: 18px } .cuts i { width: 1px; height: 10px; background: var(--ivory); opacity: .4; transition: height var(--hand), opacity var(--hand) } .cuts i.on { opacity: 1; height: 16px } .cuts i:last-child.on { background: var(--emerald-lit); width: 3px; height: 18px }
 
-.soon { min-height: 80svh; display: grid; place-content: center; text-align: center; padding: 80px var(--edge); background: var(--coal) } .soon p { margin-top: 16px }
-.demo-line { padding: 32px var(--edge); font-size: var(--t-tiny) }
+/* אזורים */
+.zone { position: relative; padding: clamp(80px, 9vw, 128px) var(--edge); overflow: clip }
+.zone h2 { max-width: 17em } .zone h3 { font: 400 var(--t-sub)/1.15 var(--display) }
+.js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity var(--box), transform var(--box) } .js [data-reveal].in { opacity: 1; transform: none }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none } }
+.stamp-text { font-family: var(--display) }
+
+/* הרגע */
+.moment { background: var(--coal); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); padding-top: 0; align-items: start }
+.moment-pic { margin-inline-start: calc(var(--edge) * -1); overflow: hidden; align-self: stretch; min-height: 100% } .moment-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; display: block }
+.moment-text { padding-top: clamp(64px, 8vw, 112px) } .moment-text p { margin-top: 24px; max-width: 34em }
+.occasions { margin: 40px 0 } .occasions li { font: 400 var(--t-title)/1.28 var(--display); border-top: 1px solid #e9e3d62e; transition: padding var(--hand) } .occasions li:last-child { border-bottom: 1px solid #e9e3d62e } .occasions li:hover { padding-inline-start: 18px }
+.now { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; font: 400 var(--t-sub)/1.2 var(--display) } .clock { font-size: clamp(3.4rem, 11.7vw, 10.5rem); line-height: 1; letter-spacing: -.02em; display: inline-flex } .clock i { font-style: normal; width: .53em; text-align: center } .clock i.sep { width: .24em }
+
+/* האטלייה */
+.atelier { background: var(--emerald-deep) }
+.atelier h2 { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: clamp(20px, 4vw, 64px); max-width: none } .atelier h2 > span:last-child { max-width: 9.5em; padding-bottom: .5em }
+.huge { font-size: clamp(11rem, 34vw, 31rem); line-height: .74; letter-spacing: -.05em; margin-inline-start: -.02em }
+.rays { position: absolute; width: max(90vw, 900px); left: -32vw; top: -22vw; color: var(--ivory); opacity: .13 }
+.stamp { position: absolute; left: var(--edge); top: clamp(48px, 6vw, 96px); width: clamp(110px, 13vw, 190px) }
+.steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: clamp(56px, 7vw, 104px) } .steps li { border-top: 1px solid #e9e3d680; padding-top: 18px } .steps p { margin-top: 8px; max-width: 20em } .step-n { font: 400 var(--t-text)/1 var(--display) } .steps h3 { margin-top: 10px }
+
+/* הביטחון */
+.trust { background: var(--coal) }
+.comes-with { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 32px; margin: clamp(48px, 6vw, 88px) 0 clamp(64px, 7vw, 104px) } .comes-with svg { width: clamp(112px, 12vw, 172px); margin-bottom: 22px; margin-inline-start: -8px } .comes-with p { margin-top: 6px; max-width: 18em }
+.gem-divider { width: 100%; max-width: 820px; margin: 0 auto; display: block }
+.qa { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(32px, 6vw, 96px); margin-top: clamp(64px, 7vw, 104px) } .qa dt { font: 400 var(--t-sub)/1.2 var(--display) } .qa dd { margin-top: 8px; max-width: 30em }
+
+/* השריון */
+.reserve { background: var(--onyx) } .reserve-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; margin-top: clamp(40px, 5vw, 72px) }
+.stone-ring { position: relative; width: min(100%, 660px); aspect-ratio: 1; margin-inline: auto; direction: ltr; border: 0; padding: 0; min-width: 0 }
+.stone-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible } .stone-ring path { fill: var(--ivory); transition: fill var(--hand), d 420ms cubic-bezier(.2, .8, .2, 1) } .stone-ring text { font: 400 4.6px var(--display); text-anchor: middle; fill: var(--ink) }
+.stone-ring .on path { fill: var(--emerald) } .stone-ring .on text { fill: var(--on-emerald) } .stone-ring .focus path { stroke: var(--emerald-lit); stroke-width: 1.4 }
+.stone-ring input { position: absolute; width: 14.1%; height: 14.1%; translate: -50% -50%; margin: 0; opacity: 0; cursor: pointer }
+.caseback { position: absolute; inset: 20.5%; display: grid; place-items: center; border-radius: 50%; overflow: hidden } .caseback img { position: absolute; inset: 0; width: 100%; height: 100% }
+.cut-number, .caseback .hint { position: relative; font-family: var(--display); color: #4a3010; text-shadow: 0 1px 0 #f6dca6b3 } .cut-number { font-size: clamp(5rem, 13vw, 12.5rem); line-height: 1; animation: engrave 420ms cubic-bezier(.2, .8, .2, 1) } .caseback .hint { font-size: clamp(1.4rem, 2.6vw, 2.3rem) }
+@keyframes engrave { from { opacity: 0; filter: blur(6px); scale: 1.06 } } @media (prefers-reduced-motion: reduce) { .cut-number { animation: none } .stone-ring path { transition: none } }
+.price { font: 400 var(--t-title)/1.05 var(--display) } .how { margin: 18px 0 22px; font-weight: 600 }
+.reserve label { display: block; font-weight: 600 } .reserve input:not([type=radio]) { display: block; width: 100%; min-height: 52px; margin-top: 6px; padding: 10px 14px; border: 1px solid #e9e3d699; border-radius: 2px; background: none; font-weight: 400 } .reserve input:not([type=radio]):focus { outline: 2px solid var(--ivory); outline-offset: 0 } .reserve input[aria-invalid=true] { border: 2px solid #ff9c8a }
+.err { min-height: 1.7em; color: #ff9c8a; font-size: var(--t-tiny) } .reserve form .btn { width: 100%; margin: 8px 0 14px } .btn:disabled { background: none; color: var(--ivory); box-shadow: inset 0 0 0 1px #e9e3d680; cursor: default }
+.demo-note { margin-top: 14px; padding-inline-start: 14px; border-inline-start: 3px solid var(--emerald-lit); font-size: var(--t-tiny) }
+.reserve-done h3 { outline: none; font-size: var(--t-title); line-height: 1.04 } .reserve-done ol { margin: 28px 0; list-style: decimal; padding-inline-start: 1.3em } .reserve-done li { padding: 6px } .reserve-done .btn { margin-top: 26px }
+
+/* פוטר */
+.site-footer { padding: clamp(80px, 9vw, 128px) var(--edge) 40px; border-top: 1px solid #e9e3d62e } .site-footer > h2 { font-size: clamp(3rem, 8vw, 7.5rem); line-height: .98; max-width: 11em; margin-bottom: 36px }
+.footer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; margin-top: clamp(72px, 8vw, 120px); padding-top: 24px; border-top: 1px solid #e9e3d62e } .footer-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-inline-start: auto } .footer-links button { min-height: 44px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px } .footer-links button:hover { text-decoration-thickness: 2px }
+.fiction { margin-top: 20px; font-size: var(--t-tiny) }
+dialog { margin: auto; width: min(640px, calc(100vw - 32px)); max-height: 84svh; overflow: auto; background: var(--stone); color: var(--ink); padding: 0; border: 0 } dialog::backdrop { background: #0d0d0cd9 } dialog > div { padding: clamp(28px, 5vw, 52px) } dialog h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 20px } dialog p { margin-bottom: 14px } dialog .btn { margin-top: 12px } dialog .btn:hover { background: var(--ink); color: var(--ivory) } dialog :focus-visible { outline-color: var(--ink) }
+
+@media (max-width: 859px) {
+  .moment, .reserve-grid, .qa { grid-template-columns: minmax(0, 1fr) } .moment-pic { margin-inline: calc(var(--edge) * -1) } .moment-pic img { aspect-ratio: 1; object-fit: cover } .moment-text { padding-top: 8px }
+  .atelier h2 { grid-template-columns: minmax(0, 1fr); gap: 28px } .huge { font-size: min(62vw, 26rem) } .steps { grid-template-columns: 1fr; gap: 24px } .rays { width: 170vw; left: -70vw; top: -30vw }
+  .comes-with { grid-template-columns: 1fr 1fr; gap: 40px 20px } .stone-ring { width: min(100vw - 8px, 560px); margin-inline: calc(50% - min(50vw - 4px, 280px)) } .cut-number { font-size: min(27vw, 9.5rem) } .caseback .hint { font-size: 1.5rem } .footer-links { margin-inline-start: 0 }
+}
 
 /* מסך הפתיחה */
 .opening-screen { display: none }
