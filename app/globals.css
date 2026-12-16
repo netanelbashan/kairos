@@ -72,7 +72,7 @@ h1 small { display: block; font-size: max(.27em, 1.75rem); line-height: 1.2; let
 .moment { background: var(--coal); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); padding-top: 0; align-items: start }
 .moment-pic { margin-inline-start: calc(var(--edge) * -1); overflow: hidden; align-self: stretch; min-height: 100% } .moment-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; display: block }
 .moment-text { padding-top: clamp(64px, 8vw, 112px) } .moment-text p { margin-top: 24px; max-width: 34em }
-.occasions { margin: 40px 0 } .occasions li { font: 400 var(--t-title)/1.28 var(--display); border-top: 1px solid #e9e3d62e; transition: padding var(--hand) } .occasions li:last-child { border-bottom: 1px solid #e9e3d62e } .occasions li:hover { padding-inline-start: 18px }
+.moment h2, .moment .occasions li { font-size: min(var(--t-title), 9.8vw) } .occasions { margin: 40px 0 } .occasions li { font: 400 var(--t-title)/1.28 var(--display); border-top: 1px solid #e9e3d62e; transition: padding var(--hand) } .occasions li:last-child { border-bottom: 1px solid #e9e3d62e } .occasions li:hover { padding-inline-start: 18px }
 .now { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; font: 400 var(--t-sub)/1.2 var(--display) } .clock { font-size: clamp(3.4rem, 11.7vw, 10.5rem); line-height: 1; letter-spacing: -.02em; display: inline-flex } .clock i { font-style: normal; width: .53em; text-align: center } .clock i.sep { width: .24em }
 
 /* האטלייה */

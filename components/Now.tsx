@@ -9,5 +9,5 @@ export default function Now() {
     tick(); const id = setInterval(tick, calm ? 60000 : 1000)
     return () => clearInterval(id)
   }, [])
-  return <p className="now" data-reveal><span dir="ltr" className="clock" aria-hidden="true">{[...(t || '00:00:00')].map((c, i) => <i key={i} className={c === ':' ? 'sep' : undefined}>{c}</i>)}</span>הרגע הזה לא יחזור.</p>
+  return <p className="now" data-reveal><span dir="ltr" className="clock" aria-hidden="true">{[...(t || '00:00:00')].map((c, i) => <i key={i} className={c === ':' ? 'sep' : undefined}>{c}</i>)}</span>עכשיו, למשל.</p>
 }
