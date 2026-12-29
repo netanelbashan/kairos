@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { Assistant, Bona_Nova } from 'next/font/google'
+import localFont from 'next/font/local'
 import { BASE } from '@/components/base'
 import './globals.css'
 
-const body = Assistant({ subsets: ['hebrew', 'latin'], weight: ['400', '600'], variable: '--font-assistant' })
-const display = Bona_Nova({ subsets: ['hebrew', 'latin'], weight: '400', variable: '--font-bona' })
+// ליאון (הפונטיה). המשקל הדק רשום כ-400 בפונט הכותרות, כי כל הכותרות באתר במשקל אחד
+const body = localFont({ src: [{ path: './fonts/Leon-Regular.woff2', weight: '400' }, { path: './fonts/Leon-Bold.woff2', weight: '600' }], variable: '--font-body' })
+const display = localFont({ src: [{ path: './fonts/Leon-Thin.woff2', weight: '400' }], variable: '--font-display' })
 
 export const metadata: Metadata = {
   title: 'KAIROS BAREKET | 18 שעוני זהב ויהלומים, אתר הדגמה',

@@ -3,8 +3,8 @@
 :root {
   --onyx: #0d0d0c; --coal: #1c1b18; --emerald-deep: #0a2a1e; --stone: #d3caba; --ivory: #e9e3d6; --ink: #111;
   --emerald: #17785a; --emerald-lit: #2a9d74; --on-emerald: #f5f2eb;
-  --display: var(--font-bona), serif; --body: var(--font-assistant), sans-serif;
-  --t-giant: clamp(4.75rem, 11.7vw, 10.5rem); --t-title: clamp(2.6rem, 5vw, 4.5rem); --t-sub: clamp(1.6rem, 2.3vw, 2rem); --t-text: clamp(1.0625rem, 1.3vw, 1.1875rem); --t-tiny: .9375rem;
+  --display: var(--font-display), sans-serif; --body: var(--font-body), sans-serif; --cut: var(--body); /* חריטות וטקסט קטן: המשקל הרגיל, הדק נעלם שם */
+  --t-giant: clamp(4.5rem, 11vw, 10rem); --t-title: clamp(2.6rem, 5vw, 4.5rem); --t-sub: clamp(1.6rem, 2.3vw, 2rem); --t-text: clamp(1.0625rem, 1.3vw, 1.1875rem); --t-tiny: .9375rem;
   --edge: clamp(20px, 5vw, 72px); --strip: 64px; --header: 76px;
   --hand: 160ms ease-out; --box: 900ms cubic-bezier(.16, 1, .3, 1);
 }
@@ -47,7 +47,7 @@ h2 { font-size: var(--t-title); line-height: 1.04 }
 /* ההילה החרוטה. יושבת בדיוק על תמונת השעון, והמסכה משאירה אותה מאחוריו */
 .halo { position: absolute; left: 35%; top: 50svh; width: max(100vw, 177.78svh); aspect-ratio: 16 / 9; translate: -50% -50%; color: var(--ivory); pointer-events: none; mask: var(--watch) center / 100% 100%, radial-gradient(circle at 43.8% 52.2%, #000 35%, transparent 51%), linear-gradient(#000 38%, transparent 62%); mask-composite: intersect }
 .halo svg { width: 100%; height: 100%; display: block; transform-origin: 43.8% 52.2%; animation: turn 1800ms 200ms cubic-bezier(.16, 1, .3, 1) both } .opening .halo svg { animation-delay: 1600ms } @keyframes turn { from { opacity: 0; transform: rotate(-20deg) } } .halo path { vector-effect: non-scaling-stroke } .halo-rays { stroke-width: .6; opacity: .42 } .halo-ring { stroke-width: .6; opacity: .5 } .halo-stones { stroke-width: .8; opacity: .62 } .halo-cut { stroke-width: .5; opacity: .5 } .halo-text { opacity: .8 }
-.hero-trust { position: absolute; inset-inline-end: var(--edge); top: calc(100svh - 24px); margin-top: calc(var(--strip) * -1); height: var(--strip); display: flex; align-items: center; gap: clamp(20px, 2.8vw, 48px) } .hero-trust li { display: flex; align-items: center; gap: 12px; font: 400 clamp(1.0625rem, 1.35vw, 1.3rem)/1.2 var(--display); white-space: nowrap } .hero-trust svg { width: clamp(48px, 4.4vw, 64px); flex: none } .hero-trust [stroke-width=".42"] { stroke-width: .6 } .hero-trust [stroke-width=".9"] { stroke-width: 1.3 }
+.hero-trust { position: absolute; inset-inline-end: var(--edge); top: calc(100svh - 24px); margin-top: calc(var(--strip) * -1); height: var(--strip); display: flex; align-items: center; gap: clamp(20px, 2.8vw, 48px) } .hero-trust li { display: flex; align-items: center; gap: 12px; font: 400 clamp(.9375rem, 1.15vw, 1.125rem)/1.25 var(--cut); white-space: nowrap } .hero-trust svg { width: clamp(48px, 4.4vw, 64px); flex: none } .hero-trust [stroke-width=".42"] { stroke-width: .6 } .hero-trust [stroke-width=".9"] { stroke-width: 1.3 }
 .bareket { width: clamp(150px, 15vw, 232px); height: auto; margin-bottom: clamp(10px, 2svh, 22px) }
 h1 { font-size: min(var(--t-giant), 21svh); line-height: .86; letter-spacing: -.025em }
 h1 small { display: block; font-size: max(.27em, 1.75rem); line-height: 1.2; letter-spacing: 0; margin-top: .5em }
@@ -56,8 +56,8 @@ h1 small { display: block; font-size: max(.27em, 1.75rem); line-height: 1.2; let
 .hero-parts { position: absolute; inset: 0; opacity: 0; visibility: hidden } .hero-parts h2 { position: absolute; top: calc(var(--header) + 3.5svh); left: var(--edge); width: 57vw; text-align: center; font-size: min(4.4vw, 4rem, 7svh) }
 .part { position: absolute; bottom: clamp(56px, 9svh, 100px); translate: -50% 0; text-align: center; opacity: 0; min-height: 6.6em; font-size: clamp(.9375rem, 1.2vw, 1.0625rem); line-height: 1.4 }
 .part b { display: block; font: 400 clamp(1.35rem, 2vw, 1.8rem)/1.25 var(--display) }
-.hero-back { position: absolute; inset-inline-start: var(--edge); top: 50%; width: min(31vw, 470px); translate: 0 -50%; opacity: 0; visibility: hidden } .hero-back h2 { font-size: clamp(2.4rem, 4vw, 3.9rem) } .hero-back p { font-size: var(--t-sub); margin: 12px 0 26px }
-.engraved { position: absolute; translate: -50% -52%; rotate: -2deg; font-family: var(--display); line-height: 1; color: #5a3d17; text-shadow: 0 1px 0 #f6dca6b3, 0 -1px 1px #2a1a06; opacity: 0; pointer-events: none }
+.hero-back { position: absolute; inset-inline-start: var(--edge); top: 50%; width: min(31vw, 470px); translate: 0 -50%; opacity: 0; visibility: hidden } .hero-back h2 { font-size: clamp(2.1rem, 3.5vw, 3.5rem) } .hero-back p { font-size: var(--t-sub); margin: 12px 0 26px }
+.engraved { position: absolute; translate: -50% -52%; rotate: -2deg; font-family: var(--cut); line-height: 1; color: #5a3d17; text-shadow: 0 1px 0 #f6dca6b3, 0 -1px 1px #2a1a06; opacity: 0; pointer-events: none }
 .skip-film { position: absolute; inset-inline-end: var(--edge); bottom: 14px; opacity: 0; visibility: hidden; font-size: var(--t-tiny) } .skip-film:focus { opacity: 1 !important; visibility: visible !important }
 .cuts { position: absolute; inset-inline-start: var(--edge); bottom: 22px; display: flex; align-items: flex-end; gap: 9px; height: 18px } .cuts i { width: 1px; height: 10px; background: var(--ivory); opacity: .4; transition: height var(--hand), opacity var(--hand) } .cuts i.on { opacity: 1; height: 16px } .cuts i:last-child.on { background: var(--emerald-lit); width: 3px; height: 18px }
 
@@ -66,14 +66,14 @@ h1 small { display: block; font-size: max(.27em, 1.75rem); line-height: 1.2; let
 .zone h2 { max-width: 17em } .zone h3 { font: 400 var(--t-sub)/1.15 var(--display) }
 .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity var(--box), transform var(--box) } .js [data-reveal].in { opacity: 1; transform: none }
 @media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none } }
-.stamp-text { font-family: var(--display) }
+.stamp-text { font-family: var(--cut) }
 
 /* הרגע */
 .moment { background: var(--coal); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); padding-top: 0; align-items: start }
 .moment-pic { margin-inline-start: calc(var(--edge) * -1); overflow: hidden; align-self: stretch; min-height: 100% } .moment-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; display: block }
 .moment-text { padding-top: clamp(64px, 8vw, 112px) } .moment-text p { margin-top: 24px; max-width: 34em }
-.moment h2, .moment .occasions li { font-size: min(var(--t-title), 9.8vw) } .occasions { margin: 40px 0 } .occasions li { font: 400 var(--t-title)/1.28 var(--display); border-top: 1px solid #e9e3d62e; transition: padding var(--hand) } .occasions li:last-child { border-bottom: 1px solid #e9e3d62e } .occasions li:hover { padding-inline-start: 18px }
-.now { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; font: 400 var(--t-sub)/1.2 var(--display) } .clock { font-size: clamp(3.4rem, 11.7vw, 10.5rem); line-height: 1; letter-spacing: -.02em; display: inline-flex } .clock i { font-style: normal; width: .53em; text-align: center } .clock i.sep { width: .24em }
+.moment h2, .moment .occasions li { font-size: min(var(--t-title) * .9, 8.4vw) } .occasions { margin: 40px 0 } .occasions li { font: 400 var(--t-title)/1.28 var(--display); border-top: 1px solid #e9e3d62e; transition: padding var(--hand) } .occasions li:last-child { border-bottom: 1px solid #e9e3d62e } .occasions li:hover { padding-inline-start: 18px }
+.now { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; font: 400 var(--t-sub)/1.2 var(--display) } .clock { font-size: clamp(3.4rem, 11vw, 10rem); line-height: 1; display: inline-flex } .clock i { font-style: normal; width: .72em; text-align: center } .clock i.sep { width: .26em }
 
 /* האטלייה */
 .atelier { background: var(--emerald-deep) }
@@ -81,7 +81,7 @@ h1 small { display: block; font-size: max(.27em, 1.75rem); line-height: 1.2; let
 .huge { font-size: clamp(11rem, 34vw, 31rem); line-height: .74; letter-spacing: -.05em; margin-inline-start: -.02em }
 .rays { position: absolute; width: max(90vw, 900px); left: -32vw; top: -22vw; color: var(--ivory); opacity: .13 }
 .stamp { position: absolute; left: var(--edge); top: clamp(48px, 6vw, 96px); width: clamp(110px, 13vw, 190px) }
-.steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: clamp(56px, 7vw, 104px) } .steps li { border-top: 1px solid #e9e3d680; padding-top: 18px } .steps p { margin-top: 8px; max-width: 20em } .step-n { font: 400 var(--t-text)/1 var(--display) } .steps h3 { margin-top: 10px }
+.steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: clamp(56px, 7vw, 104px) } .steps li { border-top: 1px solid #e9e3d680; padding-top: 18px } .steps p { margin-top: 8px; max-width: 20em } .step-n { font: 400 var(--t-text)/1 var(--cut) } .steps h3 { margin-top: 10px }
 
 /* הביטחון */
 .trust { background: var(--coal) }
@@ -92,11 +92,11 @@ h1 small { display: block; font-size: max(.27em, 1.75rem); line-height: 1.2; let
 /* השריון */
 .reserve { background: var(--onyx) } .reserve-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; margin-top: clamp(40px, 5vw, 72px) }
 .stone-ring { position: relative; width: min(100%, 660px); aspect-ratio: 1; margin-inline: auto; direction: ltr; border: 0; padding: 0; min-width: 0 }
-.stone-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible } .stone-ring path { fill: var(--ivory); transition: fill var(--hand), d 420ms cubic-bezier(.2, .8, .2, 1) } .stone-ring text { font: 400 4.6px var(--display); text-anchor: middle; fill: var(--ink) }
+.stone-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible } .stone-ring path { fill: var(--ivory); transition: fill var(--hand), d 420ms cubic-bezier(.2, .8, .2, 1) } .stone-ring text { font: 400 4.2px var(--cut); text-anchor: middle; fill: var(--ink) }
 .stone-ring .on path { fill: var(--emerald) } .stone-ring .on text { fill: var(--on-emerald) } .stone-ring .focus path { stroke: var(--emerald-lit); stroke-width: 1.4 }
 .stone-ring input { position: absolute; width: 14.1%; height: 14.1%; translate: -50% -50%; margin: 0; opacity: 0; cursor: pointer }
 .caseback { position: absolute; inset: 20.5%; display: grid; place-items: center; border-radius: 50%; overflow: hidden } .caseback img { position: absolute; inset: 0; width: 100%; height: 100% }
-.cut-number, .caseback .hint { position: relative; font-family: var(--display); color: #4a3010; text-shadow: 0 1px 0 #f6dca6b3 } .cut-number { font-size: clamp(5rem, 13vw, 12.5rem); line-height: 1; animation: engrave 420ms cubic-bezier(.2, .8, .2, 1) } .caseback .hint { font-size: clamp(1.4rem, 2.6vw, 2.3rem) }
+.cut-number, .caseback .hint { position: relative; font-family: var(--cut); color: #4a3010; text-shadow: 0 1px 0 #f6dca6b3 } .cut-number { font-size: clamp(5rem, 13vw, 12.5rem); line-height: 1; animation: engrave 420ms cubic-bezier(.2, .8, .2, 1) } .caseback .hint { font-size: clamp(1.4rem, 2.6vw, 2.3rem) }
 @keyframes engrave { from { opacity: 0; filter: blur(6px); scale: 1.06 } } @media (prefers-reduced-motion: reduce) { .cut-number { animation: none } .stone-ring path { transition: none } }
 .price { font: 400 var(--t-title)/1.05 var(--display) } .how { margin: 18px 0 22px; font-weight: 600 }
 .reserve label { display: block; font-weight: 600 } .reserve input:not([type=radio]) { display: block; width: 100%; min-height: 52px; margin-top: 6px; padding: 10px 14px; border: 1px solid #e9e3d699; border-radius: 2px; background: none; font-weight: 400 } .reserve input:not([type=radio]):focus { outline: 2px solid var(--ivory); outline-offset: 0 } .reserve input[aria-invalid=true] { border: 2px solid #ff9c8a }
@@ -134,7 +134,7 @@ dialog { margin: auto; width: min(640px, calc(100vw - 32px)); max-height: 84svh;
 @media (max-aspect-ratio: 85/100) {
   .hero { height: 620svh }
   .still-1 img { top: calc(28.5svh - 37.97vw); left: -18.2%; width: 135%; height: auto; max-width: none; mask-image: linear-gradient(transparent, #000 14%, #000 76%, transparent) } .halo { left: 49.3%; top: 28.5svh; width: 135vw }
-  :root { --strip: 40px } .hero-trust { inset-inline: var(--edge); top: calc(100svh - 48px); display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 } .hero-trust li { flex-direction: column; align-items: flex-start; gap: 6px; font-size: clamp(.9375rem, 2.4vw, 1.25rem) } .hero-trust svg { display: none }
+  :root { --strip: 40px } .hero-trust { inset-inline: var(--edge); top: calc(100svh - 48px); display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 } .hero-trust li { flex-direction: column; align-items: flex-start; gap: 6px; font-size: clamp(.75rem, 3.75vw, 1.125rem) } .hero-trust svg { display: none }
   .hero-intro, .hero-back { inset-inline: var(--edge); width: auto } .hero-intro { bottom: calc(var(--strip) + 48px + clamp(14px, 2.4svh, 28px)) } .wide { display: none }
   h1 { font-size: clamp(3.6rem, min(21vw, 12svh), 9rem); line-height: .95 } h1 small { margin-top: .25em }
   .hero-parts h2 { left: auto; inset-inline: var(--edge); width: auto; font-size: clamp(2.1rem, 6.4vw, 3.4rem) }

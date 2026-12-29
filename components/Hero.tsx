@@ -154,10 +154,11 @@ export default function Hero() {
     const tick = (now: number) => {
       const want = progress(), dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now
       const p = shown < 0 || Math.abs(want - shown) < 0.0004 || Math.abs(want - shown) > 0.5 ? want : shown + (want - shown) * (1 - Math.exp(-11 * dt))
-      if (p !== shown || dirty) { shown = p; dirty = false; draw(p); layout(p) }
+      if (p !== shown || dirty) { shown = p; dirty = false; draw(p); layout(p); if (stills.master) el.classList.add('is-live') } // עד שהתמונה נטענה רואים את התמונה העומדת, לא מסך שחור
       raf = requestAnimationFrame(tick)
     }
-    const ro = new ResizeObserver(resize); ro.observe(cv); resize(); el.classList.add('is-live')
+    const redraw = () => { dirty = true }; cv.addEventListener('contextrestored', redraw) // כרטיס המסך איפס את הקנבס: מציירים שוב
+    const ro = new ResizeObserver(resize); ro.observe(cv); resize()
     const io = new IntersectionObserver(([x]) => { cancelAnimationFrame(raf); if (x.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(tick) } }); io.observe(el)
     const toWatch = (e: MouseEvent) => {
       if (!(e.target as Element).closest?.('a[href="#watch"]')) return
@@ -165,7 +166,7 @@ export default function Hero() {
     }
     document.addEventListener('click', toWatch)
     const off = () => location.reload(); calm.addEventListener('change', off)
-    return () => { dead = true; document.removeEventListener('click', toWatch); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); calm.removeEventListener('change', off); el.classList.remove('is-live') }
+    return () => { dead = true; document.removeEventListener('click', toWatch); cancelAnimationFrame(raf); cv.removeEventListener('contextrestored', redraw); ro.disconnect(); io.disconnect(); calm.removeEventListener('change', off); el.classList.remove('is-live') }
   }, [])
 
   return (
